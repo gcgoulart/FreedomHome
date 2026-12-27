@@ -5,12 +5,15 @@ using System.IO;
 using System.Net;
 using System.Text;
 using System.Threading;
+using FreedomHome.Core;
+using Unity.Scripting.LifecycleManagement;
 using UnityEditor;
 using UnityEngine;
 
 namespace FreedomHome.Editor.UnityMCP
 {
     [InitializeOnLoad]
+    [NoAutoStaticsCleanup]
     public static class UnityMCPBridge
     {
         public const int Port = 17890;
@@ -49,6 +52,11 @@ namespace FreedomHome.Editor.UnityMCP
             EditorApplication.update -= ProcessMainThreadQueue;
             EditorApplication.update += ProcessMainThreadQueue;
 
+            EditorPlayModePumpHost.OnUpdateTick = PumpQueue;
+
+            EditorApplication.playModeStateChanged -= OnPlayModeStateChanged;
+            EditorApplication.playModeStateChanged += OnPlayModeStateChanged;
+
             AssemblyReloadEvents.beforeAssemblyReload -= StopServer;
             AssemblyReloadEvents.beforeAssemblyReload += StopServer;
 
@@ -57,6 +65,17 @@ namespace FreedomHome.Editor.UnityMCP
 
             // Do not start background listener during one-shot batchmode unless explicitly desired
             if (!Application.isBatchMode)
+            {
+                StartServer();
+            }
+        }
+
+        private static void OnPlayModeStateChanged(PlayModeStateChange state)
+        {
+            EditorApplication.update -= ProcessMainThreadQueue;
+            EditorApplication.update += ProcessMainThreadQueue;
+            EditorPlayModePumpHost.OnUpdateTick = PumpQueue;
+            if (!_running && !Application.isBatchMode)
             {
                 StartServer();
             }
@@ -263,6 +282,11 @@ namespace FreedomHome.Editor.UnityMCP
         }
 
         private static void ProcessMainThreadQueue()
+        {
+            PumpQueue();
+        }
+
+        public static void PumpQueue()
         {
             int processed = 0;
             while (processed < 8 && Queue.TryDequeue(out var req))

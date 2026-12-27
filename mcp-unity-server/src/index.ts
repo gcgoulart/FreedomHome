@@ -115,7 +115,7 @@ server.tool(
   "unity_scene_and_prefabs",
   "Create, open, or save Unity scenes, and create or instantiate Prefabs and imported 3D models.",
   {
-    action: z.enum(["new_scene", "open_scene", "save_scene", "create_prefab", "instantiate_asset", "setup_sunset_test"]),
+    action: z.enum(["new_scene", "open_scene", "save_scene", "create_prefab", "instantiate_asset", "setup_sunset_test", "setup_phase1_saopaulo"]),
     scenePath: z.string().optional().describe("Project-relative scene path (e.g. 'Assets/Scenes/SunsetTest.unity')"),
     assetPath: z.string().optional().describe("Project-relative asset/prefab/model path"),
     targetObjectPath: z.string().optional().describe("Scene GameObject path to save as prefab"),

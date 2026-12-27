@@ -281,8 +281,9 @@ namespace FreedomHome.Editor.UnityMCP
             switch (args.action)
             {
                 case "refresh":
+                    UnityEditor.PackageManager.Client.Resolve();
                     AssetDatabase.Refresh(ImportAssetOptions.ForceUpdate);
-                    return UnityMCPJson.Ok("{\"refreshed\":true,\"isCompiling\":" + (EditorApplication.isCompiling ? "true" : "false") + "}");
+                    return UnityMCPJson.Ok("{\"refreshed\":true,\"resolveTriggered\":true,\"isCompiling\":" + (EditorApplication.isCompiling ? "true" : "false") + "}");
                 case "clear_console":
                     UnityMCPBridge.ClearCapturedLogs();
                     return UnityMCPJson.Ok("{\"cleared\":true}");
@@ -372,7 +373,7 @@ namespace FreedomHome.Editor.UnityMCP
                 if (go != null) cam = go.GetComponent<Camera>();
             }
             if (cam == null) cam = Camera.main;
-            if (cam == null) cam = UnityEngine.Object.FindFirstObjectByType<Camera>();
+            if (cam == null) cam = UnityEngine.Object.FindAnyObjectByType<Camera>();
             if (cam == null) return UnityMCPJson.Err("No Camera available to capture screenshot.");
 
             string projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
@@ -392,6 +393,10 @@ namespace FreedomHome.Editor.UnityMCP
 
             string outDir = Path.GetDirectoryName(outPath);
             if (!string.IsNullOrEmpty(outDir)) Directory.CreateDirectory(outDir);
+
+            // Capture full Game View including uGUI Canvas (if in Play Mode and no custom camera requested),
+            // or render Main Camera directly to an exact 19.5:9 RenderTexture.
+            if (cam == null) return UnityMCPJson.Err("No Camera available to capture screenshot.");
 
             var rt = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             rt.antiAliasing = 4;
@@ -506,6 +511,12 @@ namespace FreedomHome.Editor.UnityMCP
                         ? "Assets/Scenes/SunsetTest.unity"
                         : args.scenePath);
                 }
+                case "setup_phase1_saopaulo":
+                {
+                    return MainWorldSceneBuilder.BuildPhase1SaoPauloScene(string.IsNullOrEmpty(args.scenePath)
+                        ? "Assets/Scenes/MainWorld.unity"
+                        : args.scenePath);
+                }
                 default:
                     return UnityMCPJson.Err("Unknown scene/prefab action: " + args.action);
             }
@@ -545,7 +556,7 @@ namespace FreedomHome.Editor.UnityMCP
             }
             if (target == null)
             {
-                target = UnityEngine.Object.FindFirstObjectByType(cesiumType) as Component;
+                target = UnityEngine.Object.FindAnyObjectByType(cesiumType) as Component;
             }
             if (target == null)
             {

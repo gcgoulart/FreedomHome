@@ -44,6 +44,8 @@ npm-debug.log*
 
 # Local secrets and API keys (NEVER commit)
 api-keys.local.json
+unity-project/Assets/StreamingAssets/api-keys.local.json
+unity-project/Assets/StreamingAssets/api-keys.local.json.meta
 *.local.json
 .env
 .env.*
