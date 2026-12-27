@@ -5,26 +5,28 @@
 - **Pasta:** `C:\Users\Guilherme\Documents\AI Worklab\Initiatives\FreedomHome`
 - **GDD oficial:** `docs/GDD.md`
 - **Alvo:** Samsung Galaxy S25 Plus (Android, tela 19.5:9, Retrato + Paisagem, 60-120 FPS, custo mensal R$ 0,00)
+- **Região inicial (Estado Zero):** São Paulo — São Sebastião ↔ Ilhabela
 
 ## Decisões fechadas (verdade atual)
 - **Direção técnica e visual:** **Hi-Bit Pixel Art Isométrico 2:1** (referência: *Unpacking* na cabine + *TinyRJ* no mapa) sobre **TypeScript + React + PixiJS v8 + Vite + Tailwind + Zustand + Capacitor Android**.
 - **Regras rígidas de arte:**
-  - Resolução lógica base `480x270` (paisagem) / `270x480` (retrato) com escala inteira limpa.
-  - Renderização `scaleMode: 'nearest'`, `roundPixels: true`, `antialias: false` (zero mixels, zero vetores borrados).
-  - Paleta mestra travada de 56 cores (`asset-pipeline/palette.json` e `app/src/palette/masterPalette.ts`), zero preto puro (`#000000`), contornos seletivos (sel-out) e hue shifting.
-  - Sombras de contato (`multiply`) automáticas + design de som tátil (foley) por material.
-- **Estado Zero:** São Paulo, escolhendo qualquer cidade paulista no primeiro acesso.
-- **Economia:** 1:1 realista, 2 carteiras (Moedas de Estrada + Fichas de Oficina); saque na reserva reduz fichas proporcionalmente com evento acolhedor "Dia de tempestade" sem punição; ritual de abrir caixas de papelão estilo *Unpacking*; coleção de ímãs de geladeira / selos ilustrados; rotina suave de fome/sono; modo foco na mesa.
+  - Paleta mestra travada de 59 cores (`asset-pipeline/palette.json` e `app/src/palette/masterPalette.ts`), zero preto puro (`#000000`), contornos seletivos (*sel-out* `#462A24` / `#262835`) e *hue shifting*.
+  - Renderização `scaleMode: 'nearest'`, `roundPixels: true`, `antialias: false` e escala inteira em pixels físicos da tela AMOLED (`intPhysScale / dpr`, zero *mixels*).
+  - Sombras de contato em camada `multiply` + foley tátil por material (Web Audio API).
+- **Economia:** 1:1 realista, 2 carteiras (Moedas de Estrada + Fichas de Oficina); saque na reserva aciona "Dia de tempestade" protegendo a van; ritual de abrir caixas estilo *Unpacking*; coleção de ímãs/selos de viagem.
 - **APIs gratuitas (R$ 0):** OpenStreetMap (Overpass), OpenRouteService (chave preservada em `api-keys.local.json`, fallback OSRM) e Open-Meteo.
 
-## Ambiente provisionado (Fase -1 do pivô concluída)
-- **Limpeza anterior:** Unity 6.7.1f1 Editor, Unity Hub, módulos Android/NDK, caches residuais, `unity-project/`, `mcp-unity-server/` e registro MCP obsoleto 100% removidos (**24,7 GB liberados** no disco C:).
-- **Stack local:** Git 2.52, Node.js 26.13, OpenJDK 21 (`C:\dev\jdk\jdk-21.0.12.1+1`), Android CLI Tools (`C:\dev\android-sdk` com `platform-tools`, `build-tools 35/36`, `platforms android-34/35/36/37`).
-- **Workspace limpo:** `app/` (React + PixiJS v8 + Tailwind + Zustand + Capacitor Android), `asset-pipeline/` (paleta mestra 56 cores + validador de sprites) e `docs/GDD.md`.
+## Progresso concluído (Fases -1 e 0 do pivô)
+- **Fase -1:** Remoção completa do Unity (-24,4 GB), validação de OpenJDK 21 + Android CLI Tools, criação de `app/` (PixiJS v8 + Capacitor Android) e `asset-pipeline/`.
+- **Fase 0 (Prova visual da cabine hi-bit — aguardando aprovação visual do usuário):**
+  - `asset-pipeline/bake-phase0-sprites.mjs`: gerador pixel-buffer de 15 sprites PNG validados com `issues=0`, `pureBlack=false`, `offPalette=0`.
+  - Cabine isométrica 2:1 em corte (`360×236` px): piso de carvalho, paredes em freijó ripado + MDF fosco, cama com manta terracota e travesseiros, bancada de cozinha com fogão 2 bocas + pia de inox + torneira, geladeira compacta com ímãs, prateleira suspensa, mesa + banquinho, tapete listrado, cortinas e janela panorâmica recortada com vista de São Sebastião ↔ Ilhabela.
+  - 3 atmosferas interativas: Pôr do sol (feixe dourado *dithered*), Noite (estrelas, luzes de Ilhabela e cordão de LEDs 3000K) e Dia de tempestade (chuva animada na janela + abrigo acolhedor *dithered*).
+  - Desembalagem estilo *Unpacking* para 1 mão: caixa de papelão no piso + 3 itens hi-bit (Cafeteira Moka com vapor animado no fogão, Caneca de cerâmica artesanal e Caderno de passaporte com prévia dos 10 selos de São Sebastião ↔ Ilhabela), sombras `multiply` e foley Web Audio por material.
+  - Capturas 19.5:9 (`1950×900`, 0 erros de TypeScript e 0 erros no console): `screenshots/phase0_hibit_sunset_boxed.png`, `screenshots/phase0_hibit_night_unpacked.png` e `screenshots/phase0_hibit_storm_unpacked.png`.
 
 ## Fase atual
-- **Concluída:** Fase -1 (Limpeza total e nova fundação Hi-Bit + Capacitor Android).
-- **Próxima:** Fase 0 — Prova visual obrigatória ("Teste da cabine hi-bit": corte isométrico 2:1 da Ducato 2015 no PixiJS v8 com madeira freijó, pôr do sol, janela animada, caixa de papelão interativa e 3 itens desembaláveis hi-bit encaixáveis com sombra de contato e som tátil, pausando para aprovação visual).
+- **Pausada para aprovação visual:** Fase 0 concluída; aguardando "OK" do usuário para avançar à **Fase 1** (mapa isométrico hi-bit via OpenStreetMap em São Sebastião ↔ Ilhabela, rotas reais UTC, cofre financeiro 1:1 e primeiro APK Android).
 
 ## Índice de rodadas (detalhes em `HISTORICO.md`)
-- `2026-12-27` — Pivô arquitetural para Hi-Bit Pixel Art Isométrico (PixiJS v8 + Capacitor Android), remoção completa do Unity (-24,7 GB) e fundação Fase -1 concluída.
+- `2026-12-27` — Pivô Hi-Bit Isométrico: Fase -1 e Fase 0 (Prova visual da cabine hi-bit) concluídas e prontas para aprovação.

@@ -2,7 +2,7 @@
 
 ## Configurações iniciais fechadas
 - **Nome do projeto:** FreedomHome
-- **Estado inicial desbloqueado (Estado Zero):** São Paulo (escolhendo qualquer cidade paulista no primeiro acesso)
+- **Estado inicial desbloqueado (Estado Zero):** São Paulo — região inicial **São Sebastião ↔ Ilhabela** (com expansão livre pelo estado)
 - **Pasta raiz do projeto:** `C:\Users\Guilherme\Documents\AI Worklab\Initiatives\FreedomHome`
 - **Dispositivo alvo principal:** Samsung Galaxy S25 Plus (Android, tela 19.5:9, 60-120 FPS, orientação responsiva retrato e paisagem)
 - **Custo operacional mensal:** R$ 0,00 (100% baseado em APIs abertas e gratuitas)

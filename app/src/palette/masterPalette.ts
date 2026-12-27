@@ -1,19 +1,19 @@
 /**
- * FreedomHome Locked Hi-Bit Master Palette (56 colors).
+ * FreedomHome Locked Hi-Bit Master Palette (60 colors).
  * Strict art rules:
- * - ZERO pure black (#000000); use sel-out dark tones instead.
+ * - ZERO pure black (#000000); use sel-out dark tones (#462A24, #262835, #1B1926).
  * - Hue-shifted lighting: warm cream/amber highlights, cool slate/plum shadows.
  */
 export const PALETTE = {
-  // Selective outlines (darkest tones, never #000000)
+  // Selective outlines (never #000000)
   selInk: "#1B1926",
-  selNight: "#252236",
+  selSlate: "#262835",
   selPlum: "#2E283B",
   selWarmPlum: "#3A2D39",
-  selWood: "#3B2823",
+  selWood: "#462A24",
   selUmber: "#2A241E",
 
-  // Freijo wood & slatted ceiling (Ducato 2015 reference)
+  // Freijo wood & slatted walls/ceiling
   wood0: "#4F3527",
   wood1: "#6E4A34",
   wood2: "#8E6244",
@@ -37,7 +37,7 @@ export const PALETTE = {
   cream4: "#F5EFE4",
   cream5: "#FFF9EE",
 
-  // Terracotta / cushions / passport cover / brick accents
+  // Terracotta / blanket / passport cover / brick accents
   terra0: "#592727",
   terra1: "#843A33",
   terra2: "#AE5241",
@@ -45,7 +45,7 @@ export const PALETTE = {
   terra4: "#E59573",
   terra5: "#F4BD9A",
 
-  // Moss green / indoor plants / nature outside window
+  // Moss green / indoor plants / Ilhabela Atlantic forest
   moss0: "#1F332E",
   moss1: "#2D4C3E",
   moss2: "#426B4D",
@@ -61,7 +61,7 @@ export const PALETTE = {
   metal4: "#C3CEDE",
   metal5: "#E6EEF7",
 
-  // Twilight / storm / sky
+  // Twilight / storm / Sao Sebastiao channel sea
   sky0: "#182138",
   sky1: "#263659",
   sky2: "#3B527D",

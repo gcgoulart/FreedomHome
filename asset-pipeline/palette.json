@@ -1,6 +1,6 @@
 {
-  "name": "freedomhome-hibit-master-56",
-  "version": "1.0.0",
+  "name": "freedomhome-hibit-master-60",
+  "version": "1.1.0",
   "rules": {
     "forbidPureBlack": true,
     "isoRatio": "2:1",
@@ -10,7 +10,7 @@
   },
   "groups": {
     "selOutDark": [
-      "#1B1926", "#252236", "#2E283B", "#3A2D39", "#3B2823", "#2A241E"
+      "#1B1926", "#262835", "#2E283B", "#3A2D39", "#462A24", "#2A241E"
     ],
     "woodFreijo": [
       "#4F3527", "#6E4A34", "#8E6244", "#B0805B", "#CFA074", "#E6BE91", "#F4DAB4"
