@@ -1,0 +1,43 @@
+{
+  "name": "freedomhome-hibit-master-56",
+  "version": "1.0.0",
+  "rules": {
+    "forbidPureBlack": true,
+    "isoRatio": "2:1",
+    "baseResolutionLandscape": [480, 270],
+    "baseResolutionPortrait": [270, 480],
+    "hueShift": "Warm highlights (cream/amber), cool deep shadows (slate-blue/plum)"
+  },
+  "groups": {
+    "selOutDark": [
+      "#1B1926", "#252236", "#2E283B", "#3A2D39", "#3B2823", "#2A241E"
+    ],
+    "woodFreijo": [
+      "#4F3527", "#6E4A34", "#8E6244", "#B0805B", "#CFA074", "#E6BE91", "#F4DAB4"
+    ],
+    "floorOak": [
+      "#473429", "#604838", "#7B5E48", "#97775D", "#B49478"
+    ],
+    "creamMdf": [
+      "#8B8591", "#B0A9B0", "#D1C8C4", "#E8DFD5", "#F5EFE4", "#FFF9EE"
+    ],
+    "terracottaWarm": [
+      "#592727", "#843A33", "#AE5241", "#CE7056", "#E59573", "#F4BD9A"
+    ],
+    "mossFoliage": [
+      "#1F332E", "#2D4C3E", "#426B4D", "#5F8E5B", "#85B06B", "#B3CF86"
+    ],
+    "metalInox": [
+      "#363B4B", "#525A6E", "#758096", "#9AA6BA", "#C3CEDE", "#E6EEF7"
+    ],
+    "twilightSky": [
+      "#182138", "#263659", "#3B527D", "#5876A3", "#82A2C9", "#B4CBE0"
+    ],
+    "amberLedGolden": [
+      "#9E4B23", "#CC6D2B", "#EB9438", "#F9BE59", "#FFE18B", "#FFF5C7"
+    ],
+    "cardboardBox": [
+      "#5A4230", "#7D5E43", "#A47F5B", "#C5A078", "#DEC09B"
+    ]
+  }
+}

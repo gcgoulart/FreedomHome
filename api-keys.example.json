@@ -1,7 +1,3 @@
 {
-  "cesiumIonAccessToken": "COLE_SEU_TOKEN_CESIUM_ION_AQUI",
-  "googleMapsTileApiKey": "COLE_SUA_CHAVE_GOOGLE_MAP_TILES_AQUI",
-  "googlePlacesApiKey": "",
-  "openRouteServiceApiKey": "COLE_SUA_CHAVE_OPENROUTESERVICE_AQUI",
-  "googleDriveOAuthClientId": "OPCIONAL_OAUTH_ANDROID_GOOGLE_DRIVE"
+  "openRouteServiceApiKey": "OPCIONAL_CHAVE_GRATUITA_OPENROUTESERVICE_OU_DEIXE_VAZIO_PARA_OSRM"
 }

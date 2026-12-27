@@ -1,0 +1,9 @@
+{
+  "name": "freedomhome-asset-pipeline",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hi-bit pixel art palette, sel-out, transparency and 2:1 isometric grid validator",
+  "scripts": {
+    "validate": "node validate-sprites.mjs"
+  }
+}
