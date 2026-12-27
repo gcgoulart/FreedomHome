@@ -17,3 +17,10 @@
   - Licença Unity Personal ativada na conta do usuário.
   - Projeto `unity-project/` gerado via template URP oficial (`com.unity.template.urp-blank`) e configurado via `BootstrapProjectSettings.cs` em batchmode com saída 0: `ActiveTarget=Android`, `Backend=IL2CPP`, `Arch=ARM64`, `ColorSpace=Linear`, `Mobile_RPAsset` ativo (`SRPBatcher=True`, `HDR=True`), orientação responsiva retrato + paisagem e pastas modulares criadas.
   - Modelo 3D real da Ducato 2015 copiado para `assets-source/motorhome_ducato_2015_MTH-DUCATO15.glb` e commit inicial criado no Git (mantendo `api-keys.local.json` ignorado).
+- **Fase 0 concluída (Ponte MCP e Teste do Pôr do Sol):**
+  - Construído servidor MCP Node/TypeScript em `mcp-unity-server/` (`@modelcontextprotocol/sdk`) com as 6 ferramentas essenciais e registrado em `C:\Users\Guilherme\.gemini\config\mcp_config.json` como `freedomhome-unity-mcp`.
+  - Construído plugin C# em `unity-project/Assets/Editor/UnityMCP/` (`UnityMCPBridge.cs`, `UnityMCPHandlers.cs`, `SunsetTestSceneBuilder.cs`) escutando `http://127.0.0.1:17890` e executando na Main Thread com `ConcurrentQueue` + `EditorApplication.update`.
+  - Instalado `com.unity.cloud.gltfast` `6.22.0` e importado o modelo real da Fiat Ducato 2015 (`Assets/Models/Ducato/motorhome_ducato_2015_MTH-DUCATO15.glb`).
+  - Criado shader procedural PBR `Assets/Shaders/CityBuildingProceduralURP.shader` com reflexo de céu e janelas emissivas âmbar quentes (SRP Batcher + GPU Instancing).
+  - Na inspeção visual das primeiras capturas, detectamos e corrigimos: (1) 4 luzes internas `KHR_lights_punctual` do GLB vazando intensidade alta na pista (calibradas e desativadas em visão aérea), (2) rotação inicial da Ducato em +90° no eixo Y para alinhar com a pista em `+Z`, e (3) enquadramento responsivo da câmera para funcionar em 19.5:9 paisagem e retrato.
+  - Gerado Prefab limpo `Assets/Prefabs/Motorhome_Ducato2015.prefab`, cena `Assets/Scenes/SunsetTest.unity` e capturas validadas (`1950x900` e `900x1950`) com 0 erros e 0 warnings no console.
