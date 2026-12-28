@@ -18,17 +18,20 @@
 - **Economia:** 1:1 realista, 2 carteiras (Moedas de Estrada + Fichas de Oficina); saque na reserva aciona "Dia de tempestade" protegendo a van; ritual de abrir caixas estilo *Unpacking*; coleção de ímãs/selos de viagem.
 - **APIs gratuitas (R$ 0):** OpenStreetMap (Overpass), OpenRouteService (chave preservada em `api-keys.local.json`, fallback OSRM) e Open-Meteo.
 
-## Progresso concluído (Fases -1 e 0 do pivô)
+## Progresso concluído (Fases -1, 0 e 0.5 do pivô)
 - **Fase -1:** Remoção completa do Unity (-24,4 GB), validação de OpenJDK 21 + Android CLI Tools, criação de `app/` (PixiJS v8 + Capacitor Android) e `asset-pipeline/`.
-- **Fase 0 (Prova visual da cabine hi-bit — aguardando aprovação visual do usuário):**
-  - `asset-pipeline/bake-phase0-sprites.mjs`: gerador pixel-buffer de 15 sprites PNG validados com `issues=0`, `pureBlack=false`, `offPalette=0`.
-  - Cabine isométrica 2:1 em corte (`360×236` px): piso de carvalho, paredes em freijó ripado + MDF fosco, cama com manta terracota e travesseiros, bancada de cozinha com fogão 2 bocas + pia de inox + torneira, geladeira compacta com ímãs, prateleira suspensa, mesa + banquinho, tapete listrado, cortinas e janela panorâmica recortada com vista de São Sebastião ↔ Ilhabela.
-  - 3 atmosferas interativas: Pôr do sol (feixe dourado *dithered*), Noite (estrelas, luzes de Ilhabela e cordão de LEDs 3000K) e Dia de tempestade (chuva animada na janela + abrigo acolhedor *dithered*).
-  - Desembalagem estilo *Unpacking* para 1 mão: caixa de papelão no piso + 3 itens hi-bit (Cafeteira Moka com vapor animado no fogão, Caneca de cerâmica artesanal e Caderno de passaporte com prévia dos 10 selos de São Sebastião ↔ Ilhabela), sombras `multiply` e foley Web Audio por material.
-  - Capturas 19.5:9 (`1950×900`, 0 erros de TypeScript e 0 erros no console): `screenshots/phase0_hibit_sunset_boxed.png`, `screenshots/phase0_hibit_night_unpacked.png` e `screenshots/phase0_hibit_storm_unpacked.png`.
+- **Fase 0 + Fase 0.5 (Polimento visual da cabine hi-bit — aguardando aprovação visual do usuário):**
+  - `asset-pipeline/bake-phase0-sprites.mjs`: gerador pixel-buffer de 12 sprites PNG validados com `issues=0`, `pureBlack=false`, `offPalette=0`.
+  - **Motorhome Ducato 2015 alongado (`292×204` px, proporção 2.37:1 total / 1.8:1 área de vivência):** lataria externa creme/off-white com friso terracota, caixas de roda sutis, teto arredondado no corte, **zona da cabine do motorista** (2 bancos dianteiros giratórios, painel com velocímetro/multimídia, volante e recorte do para-brisa + capô/faróis).
+  - **Mobiliário e acabamentos estilo *Unpacking*:** madeira limpa em tábuas contínuas (zero ruído pontilhado), frigobar compacto embutido sob a bancada com ímãs de viagem, armários creme com chanfros shaker e puxadores, pia de inox, fogão 2 bocas, prateleira com mãos-francesas visíveis, cama transversal com cobertor terracota orgânico e travesseiros arredondados, mesa de jantar com banquinho e contornos *sel-out* suaves casados por material.
+  - **Enquadramento e câmera mobile:** escala inteira ocupando ~80% da área útil em 19.5:9 (sem *mixels*), com suporte a pinça/zoom (1.0× a 2.2×), roda do mouse e arraste suave com proteção contra toques acidentais.
+  - **Iluminação real em camadas do PixiJS (zero dithering ruidoso):** fio fino com lâmpadas nítidas e halos suaves em `add`, lightmap noturno/tempestade em `multiply` com recortes de luz quente sem emenda, feixe dourado suave no pôr do sol, chuva animada na janela em tempestade e chama azul limpa sob a Cafeteira Moka no fogão (com vapor).
+  - **Itens desembaláveis refinados:** Cafeteira Moka (`24×26`), Caneca artesanal (`22×22`) e Caderno de passaporte fino e proporcional (`22×16`, menor e mais fino que a caneca), sombras `multiply` e foley Web Audio por material.
+  - Capturas 19.5:9 (`1950×900`, 0 erros TypeScript e 0 erros no console): `screenshots/phase0_hibit_sunset_boxed.png`, `screenshots/phase0_hibit_night_unpacked.png` e `screenshots/phase0_hibit_storm_unpacked.png`.
 
 ## Fase atual
-- **Pausada para aprovação visual:** Fase 0 concluída; aguardando "OK" do usuário para avançar à **Fase 1** (mapa isométrico hi-bit via OpenStreetMap em São Sebastião ↔ Ilhabela, rotas reais UTC, cofre financeiro 1:1 e primeiro APK Android).
+- **Pausada para aprovação visual:** Fase 0.5 concluída; aguardando "OK" do usuário para commitar/enviar e avançar à **Fase 1** (mapa isométrico hi-bit via OpenStreetMap em São Sebastião ↔ Ilhabela, rotas reais UTC, cofre financeiro 1:1 e primeiro APK Android).
 
 ## Índice de rodadas (detalhes em `HISTORICO.md`)
-- `2026-12-27` — Pivô Hi-Bit Isométrico: Fase -1 e Fase 0 (Prova visual da cabine hi-bit) concluídas e prontas para aprovação.
+- `2026-12-27` — Pivô Hi-Bit Isométrico: Fase -1 e Fase 0 concluídas.
+- `2026-12-28` — Fase 0.5 (polimento visual da cabine motorhome, iluminação real PixiJS, enquadramento/zoom mobile e sel-out refinado) concluída e pronta para aprovação.

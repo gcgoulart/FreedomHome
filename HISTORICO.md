@@ -45,3 +45,19 @@
 - **Publicação no GitHub (`gcgoulart/FreedomHome`):**
   - Criados `README.md` e `SETUP_NOVO_PC.md` listando todas as dependências, requisitos de ambiente, regras de arte hi-bit, regras de negócio e passos para continuar em outro computador.
   - Histórico Git auditado para zero vazamento de credenciais e enviado para `https://github.com/gcgoulart/FreedomHome`.
+
+## 2026-12-28 — Fase 0.5 concluída (Polimento visual da cabine motorhome)
+- **Retomada em novo ambiente:** repositório clonado, dependências instaladas (`npm install`) e build validado.
+- **Identidade de motorhome real (`292×204` px):**
+  - Planta isométrica alongada de quadrado para retângulo de campervan (`U = 90`, `V = 38`, área de vivência ~1.8:1 e total ~2.37:1).
+  - Adicionada espessura externa da lataria em chapa creme/off-white com friso terracota, contorno sutil de caixas de roda e teto superior arredondado.
+  - Incluída zona da cabine do motorista com 2 bancos dianteiros giratórios voltados para a sala, painel com velocímetro/multimídia, volante bem legível, recorte arquitetônico do para-brisa e frente/faróis da Ducato.
+  - Geladeira doméstica substituída por frigobar compacto embutido sob a bancada da cozinha com grade de ventilação e ímãs de viagem.
+- **Limpeza estilo *Unpacking* e contornos *sel-out*:**
+  - Removido completamente o ruído pontilhado (`hash2`) de piso, bancada, mesa, prateleira, paredes, caixa e passaporte; piso e bancada redesenhados em tábuas contínuas com juntas sutis e *top-edge highlights*.
+  - Contornos quase pretos eliminados em favor de *sel-out* por material (1–2 tons mais escuros), chanfros shaker e puxadores nos armários, cobertor terracota orgânico, travesseiros arredondados, suportes visíveis na prateleira e passaporte afinado (`22×16` px, menor e mais fino que a caneca).
+- **Iluminação real em camadas do PixiJS e enquadramento mobile:**
+  - Removidos os 3 PNGs antigos de iluminação com dithering ruidoso (`cabin_led_glow`, `cabin_sunbeam`, `cabin_storm_refuge`).
+  - Implementado lightmap noturno/tempestade contínuo em `multiply` com recortes suaves de luz quente (zero emenda nas bordas), halos suaves das lâmpadas LED em `add` de baixa opacidade sobre fio escuro fino, feixe dourado translúcido no pôr do sol e chama azul limpa sob a Moka no fogão com vapor.
+  - Enquadramento ampliado para ~80% da área útil em 19.5:9 (escala inteira 4× em `1950×900` e 3× em `900×1950`) com pinça/zoom (1.0×–2.2×) e arraste suave.
+- **Validação visual:** 12 sprites validados com `issues=0`, build TypeScript/Vite limpo, 0 erros de console e 3 novos screenshots 19.5:9 capturados e inspecionados. Pausado aguardando aprovação do usuário antes da Fase 1.

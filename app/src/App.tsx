@@ -45,6 +45,8 @@ export function App() {
       : []
   );
   const [passportOpen, setPassportOpen] = useState(false);
+  const [zoomLevel, setZoomLevel] = useState(1);
+  const [resetZoomSignal, setResetZoomSignal] = useState(0);
   const [statusHint, setStatusHint] = useState<string>(
     initial.unpacked
       ? "Itens encaixados! Toque no passaporte na mesa."
@@ -94,7 +96,7 @@ export function App() {
     setHoldingFlipped(false);
 
     if (holdingItem === "moka" && slot.surface === "stove") {
-      setStatusHint("Cafeteira Moka no fogão! O café começou a soltar vapor.");
+      setStatusHint("Cafeteira Moka no fogão! Chama azul acesa e café soltando vapor.");
     } else if (remainingCount > 0) {
       setStatusHint(`${itemName} encaixado em ${slot.label}. Restam ${remainingCount} itens na caixa.`);
     } else if (!boxDismissed) {
@@ -111,7 +113,6 @@ export function App() {
       setPassportOpen(true);
       return;
     }
-    // Single-hand pick up to reposition or rotate
     const existing = placedItems.find((p) => p.id === itemId);
     setPlacedItems((prev) => prev.filter((p) => p.id !== itemId));
     setHoldingItem(itemId);
@@ -136,7 +137,7 @@ export function App() {
 
   return (
     <div className="w-full h-full relative overflow-hidden bg-[#1B1926] font-sans">
-      {/* Main Hi-Bit Pixel Art PixiJS v8 Stage */}
+      {/* Main Hi-Bit Pixel Art PixiJS v8 Stage (75-80% fill + pinch/zoom & smooth pan) */}
       <CabinStage
         atmosphere={atmosphere}
         boxRemaining={boxRemaining}
@@ -144,13 +145,15 @@ export function App() {
         holdingItem={holdingItem}
         holdingFlipped={holdingFlipped}
         placedItems={placedItems}
+        resetZoomSignal={resetZoomSignal}
+        onZoomChange={setZoomLevel}
         onTapBox={handleTapBox}
         onTapSlot={handleTapSlot}
         onTapPlacedItem={handleTapPlacedItem}
       />
 
-      {/* Discreet Top Bar: Region + Temporary Phase 0 Atmosphere Switcher */}
-      <header className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-center justify-between gap-2 px-3 pt-2.5 pb-1 z-20">
+      {/* Discreet Top Bar: Region + Atmosphere Switcher */}
+      <header className="pointer-events-none absolute inset-x-0 top-0 flex flex-wrap items-center justify-between gap-2 px-3 pt-2 pb-1 z-20">
         <div className="pointer-events-auto flex items-center gap-2 rounded-xl border border-[#8E6244]/60 bg-[#262835]/88 px-3 py-1.5 shadow-md">
           <span className="h-2 w-2 rounded-full bg-[#F9BE59]" />
           <span className="text-xs font-semibold tracking-wide text-[#F5EFE4]">
@@ -190,10 +193,20 @@ export function App() {
         </div>
       </header>
 
-      {/* Bottom One-Hand Controls & Tactile Prompt (single sleek line so cabin has full breathing room) */}
+      {/* Bottom One-Hand Controls & Tactile Prompt */}
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center px-3 pb-2 z-20">
         <div className="pointer-events-auto flex items-center justify-center gap-2 rounded-xl border border-[#8E6244]/55 bg-[#262835]/90 px-3 py-1.5 shadow-lg">
           <span className="text-[11px] text-[#F5EFE4] whitespace-nowrap">{statusHint}</span>
+
+          {zoomLevel > 1.05 && (
+            <button
+              type="button"
+              onClick={() => setResetZoomSignal((n) => n + 1)}
+              className="rounded-lg border border-[#F9BE59]/50 bg-[#3A2D39] px-2 py-0.5 text-[11px] font-semibold text-[#FFE18B] active:scale-95 whitespace-nowrap"
+            >
+              {zoomLevel.toFixed(1)}× • Resetar
+            </button>
+          )}
 
           {holdingItem && (
             <button

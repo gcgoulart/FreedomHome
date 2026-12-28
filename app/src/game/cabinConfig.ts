@@ -2,11 +2,11 @@ export type AtmosphereMode = "sunset" | "night" | "storm";
 export type ItemId = "moka" | "mug" | "passport";
 export type SurfaceKind = "stove" | "counter" | "table" | "shelf";
 
-// Exact shared 2:1 isometric projection constants matching asset-pipeline/bake-phase0-sprites.mjs
-export const CABIN_W = 360;
-export const CABIN_H = 236;
-export const ISO_OX = 154;
-export const ISO_OY = 86;
+// Exact shared 2:1 isometric projection constants matching asset-pipeline/bake-phase0-sprites.mjs (Phase 0.5)
+export const CABIN_W = 292;
+export const CABIN_H = 204;
+export const ISO_OX = 90;
+export const ISO_OY = 62;
 
 export function isoToCabinPx(u: number, v: number, z = 0): { x: number; y: number } {
   return {
@@ -14,6 +14,26 @@ export function isoToCabinPx(u: number, v: number, z = 0): { x: number; y: numbe
     y: Math.round(ISO_OY + (u + v) - z)
   };
 }
+
+// Panoramic window opening coordinates (matching bake-phase0-sprites.mjs)
+export const WIN_U0 = 26;
+export const WIN_U1 = 55;
+export const WIN_Z0 = 23;
+export const WIN_Z1 = 40;
+
+// Fairy light bulb coordinates in isometric cabin space (matching baked wire in cabin_shell.png)
+export const FAIRY_BULBS_ISO: Array<[number, number, number]> = [
+  [6, 0.5, 42],
+  [16, 0.5, 40],
+  [26, 0.5, 41.5],
+  [36, 0.5, 39.5],
+  [46, 0.5, 41.5],
+  [56, 0.5, 39.5],
+  [66, 0.5, 42]
+];
+
+// Rear bed reading sconce position for subtle warm ambient night pool
+export const BED_SCONCE_ISO: [number, number, number] = [1, 18.5, 30];
 
 export interface PlacementSlot {
   id: string;
@@ -42,10 +62,10 @@ export const ITEM_DEFS: Record<ItemId, ItemDefinition> = {
   moka: {
     id: "moka",
     name: "Cafeteira Moka",
-    subtitle: "Encaixa no fogão (com vapor) ou na bancada",
+    subtitle: "Encaixa no fogão (chama azul + vapor) ou na bancada",
     spriteUrl: "/sprites/item_moka.png",
     shadowUrl: "/sprites/shadow_small.png",
-    anchorX: 0.47,
+    anchorX: 0.46,
     anchorY: 0.90,
     foleyKind: "metal",
     defaultSlotId: "stove-left"
@@ -57,7 +77,7 @@ export const ITEM_DEFS: Record<ItemId, ItemDefinition> = {
     spriteUrl: "/sprites/item_mug.png",
     shadowUrl: "/sprites/shadow_small.png",
     anchorX: 0.44,
-    anchorY: 0.88,
+    anchorY: 0.86,
     foleyKind: "ceramic",
     defaultSlotId: "table-left"
   },
@@ -77,23 +97,24 @@ export const ITEM_DEFS: Record<ItemId, ItemDefinition> = {
 export const UNPACK_ORDER: ItemId[] = ["moka", "mug", "passport"];
 
 export const PLACEMENT_SLOTS: PlacementSlot[] = [
-  // 2-Burner Cooktop Stove (Moka steams when placed here!)
-  { id: "stove-left", label: "Fogão (boca esq.)", surface: "stove", u: 22.8, v: 8.5, z: 24, radiusPx: 14, allowedItems: ["moka"] },
-  { id: "stove-right", label: "Fogão (boca dir.)", surface: "stove", u: 29.2, v: 8.5, z: 24, radiusPx: 14, allowedItems: ["moka"] },
+  // 2-Burner Cooktop Stove (Moka ignites clean blue flame + steam when placed here!)
+  { id: "stove-left", label: "Fogão (boca esq.)", surface: "stove", u: 35.2, v: 7.3, z: 22.5, radiusPx: 12, allowedItems: ["moka"] },
+  { id: "stove-right", label: "Fogão (boca dir.)", surface: "stove", u: 40.8, v: 7.3, z: 22.5, radiusPx: 12, allowedItems: ["moka"] },
 
-  // Kitchen Freijo Countertop
-  { id: "counter-mid", label: "Bancada", surface: "counter", u: 38.2, v: 8.8, z: 23, radiusPx: 14, allowedItems: ["moka", "mug"] },
+  // Kitchen Freijó Countertop (above built-in frigobar & between stove/sink)
+  { id: "counter-left", label: "Bancada (frigobar)", surface: "counter", u: 26.5, v: 7.5, z: 21.5, radiusPx: 13, allowedItems: ["moka", "mug"] },
+  { id: "counter-mid", label: "Bancada", surface: "counter", u: 47.4, v: 7.5, z: 21.5, radiusPx: 12, allowedItems: ["moka", "mug"] },
 
-  // Dining / Work Table
-  { id: "table-left", label: "Mesa (lado esq.)", surface: "table", u: 57.5, v: 35.5, z: 20, radiusPx: 16, allowedItems: ["mug", "passport"] },
-  { id: "table-right", label: "Mesa (lado dir.)", surface: "table", u: 65.5, v: 32.5, z: 20, radiusPx: 16, allowedItems: ["mug", "passport"] },
+  // Campervan Dinette / Work Table
+  { id: "table-left", label: "Mesa (lado esq.)", surface: "table", u: 55.8, v: 29.2, z: 18, radiusPx: 14, allowedItems: ["mug", "passport"] },
+  { id: "table-right", label: "Mesa (lado dir.)", surface: "table", u: 61.6, v: 26.6, z: 18, radiusPx: 14, allowedItems: ["mug", "passport"] },
 
-  // Floating Upper Shelf
-  { id: "shelf-left", label: "Prateleira (esq.)", surface: "shelf", u: 61.0, v: 3.8, z: 46, radiusPx: 13, allowedItems: ["mug", "passport"] },
-  { id: "shelf-right", label: "Prateleira (dir.)", surface: "shelf", u: 68.5, v: 3.8, z: 46, radiusPx: 13, allowedItems: ["mug", "passport"] }
+  // Floating Upper Wood Shelf
+  { id: "shelf-left", label: "Prateleira (esq.)", surface: "shelf", u: 59.5, v: 3.0, z: 36, radiusPx: 11, allowedItems: ["mug", "passport"] },
+  { id: "shelf-right", label: "Prateleira (dir.)", surface: "shelf", u: 65.0, v: 3.0, z: 36, radiusPx: 11, allowedItems: ["mug", "passport"] }
 ];
 
-export const BOX_ISO_POS = { u: 34, v: 26, z: 0 };
+export const BOX_ISO_POS = { u: 37, v: 23, z: 0 };
 
 // 10 Stamps Preview for São Sebastião ↔ Ilhabela (Estado Zero)
 export interface StampPreview {
