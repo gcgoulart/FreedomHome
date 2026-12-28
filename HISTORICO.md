@@ -42,3 +42,6 @@
   - Construídos `foleyAudio.ts` (Web Audio API com sons por material), `cabinConfig.ts` (slots 2:1 e 10 selos de São Sebastião ↔ Ilhabela), `CabinStage.tsx` (PixiJS v8 `nearest`, escala inteira física sem mixels, vapor na Moka, chuva animada na janela) e `App.tsx` (controles para 1 mão, seletor de clima e modal de passaporte).
   - Na autoinspeção visual das primeiras capturas, refinamos: (1) eliminação da costura retangular do `shadeOverlay` usando tela cheia, (2) substituição da elipse vetorial da tempestade por overlay 100% pixel art *dithered*, (3) ajuste proporcional dos 3 itens e reforço do feixe de pôr do sol, e (4) compactação do rodapé em 1 linha.
   - Capturas 19.5:9 finais validadas com 0 erros TypeScript e 0 erros de console: `phase0_hibit_sunset_boxed.png`, `phase0_hibit_night_unpacked.png` e `phase0_hibit_storm_unpacked.png`. Pausado aguardando aprovação visual do usuário.
+- **Publicação no GitHub (`gcgoulart/FreedomHome`):**
+  - Criados `README.md` e `SETUP_NOVO_PC.md` listando todas as dependências, requisitos de ambiente, regras de arte hi-bit, regras de negócio e passos para continuar em outro computador.
+  - Histórico Git auditado para zero vazamento de credenciais e enviado para `https://github.com/gcgoulart/FreedomHome`.

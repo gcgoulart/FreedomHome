@@ -2,7 +2,9 @@
 
 ## Identidade do projeto
 - **Nome:** FreedomHome
-- **Pasta:** `C:\Users\Guilherme\Documents\AI Worklab\Initiatives\FreedomHome`
+- **Repositório GitHub:** `https://github.com/gcgoulart/FreedomHome`
+- **Pasta local (PC original):** `C:\Users\Guilherme\Documents\AI Worklab\Initiatives\FreedomHome`
+- **Guia para novo computador:** `SETUP_NOVO_PC.md`
 - **GDD oficial:** `docs/GDD.md`
 - **Alvo:** Samsung Galaxy S25 Plus (Android, tela 19.5:9, Retrato + Paisagem, 60-120 FPS, custo mensal R$ 0,00)
 - **Região inicial (Estado Zero):** São Paulo — São Sebastião ↔ Ilhabela
