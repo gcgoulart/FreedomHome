@@ -1,0 +1,44 @@
+{
+  "currency": "BRL",
+  "locale": "pt-BR",
+  "conversionRateRealToGame": 1.0,
+  "initialState": {
+    "roadBalanceBrl": 0,
+    "workshopBalanceBrl": 0,
+    "fuelPercent": 80,
+    "mechanicalPercent": 95,
+    "offroadKitInstalled": false,
+    "yieldProgressBrl": 0,
+    "surpriseBoxesEarned": 0
+  },
+  "fuel": {
+    "costPerKmBrl": 0.75,
+    "fullTankRangeKm": 500,
+    "fullTankCostBrl": 375,
+    "reserveAlertPercent": 20
+  },
+  "mechanical": {
+    "wearPercentPerKmRoad": 0.08,
+    "wearPercentPerKmOffroad": 0.28,
+    "maintenanceCostPerPercentBrl": 2.5,
+    "minHealthForFerryPercent": 70,
+    "minHealthForCastelhanosPercent": 90
+  },
+  "ferry": {
+    "saoSebastiaoIlhabelaFareBrl": 30,
+    "crossingDurationMinutes": 18,
+    "pierMainland": {
+      "name": "Píer da Balsa • São Sebastião",
+      "lat": -23.8124,
+      "lon": -45.3982
+    },
+    "pierIsland": {
+      "name": "Píer da Balsa • Barra Velha (Ilhabela)",
+      "lat": -23.8147,
+      "lon": -45.3679
+    }
+  },
+  "yields": {
+    "surpriseBoxTargetBrl": 100
+  }
+}

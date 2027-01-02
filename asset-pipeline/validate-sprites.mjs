@@ -92,21 +92,28 @@ function parsePng(filePath) {
   return result;
 }
 
-const targetDir = process.argv[2] || path.resolve(ROOT, "../app/public/sprites");
-console.log(`[asset-pipeline] Master palette loaded: ${masterColors.size} locked colors (forbid #000000).`);
-if (!fs.existsSync(targetDir)) {
-  console.log(`[asset-pipeline] Sprite folder not created yet (${targetDir}). Validation ready for Phase 0.`);
-  process.exit(0);
-}
+const targetDirs = process.argv[2]
+  ? [process.argv[2]]
+  : [
+      path.resolve(ROOT, "../app/public/sprites"),
+      path.resolve(ROOT, "../app/public/assets/vehicles")
+    ];
 
-const pngs = fs.readdirSync(targetDir).filter((f) => f.toLowerCase().endsWith(".png"));
+console.log(`[asset-pipeline] Master palette loaded: ${masterColors.size} locked colors (forbid #000000).`);
 let issues = 0;
-for (const file of pngs) {
-  const full = path.join(targetDir, file);
-  const info = parsePng(full);
-  const ok = !info.hasPureBlack && info.offPaletteCount === 0 && info.width % 2 === 0;
-  console.log(` - ${file}: ${info.width}x${info.height}, opaque=${info.totalOpaquePixels}, pureBlack=${info.hasPureBlack}, offPalette=${info.offPaletteCount} -> ${ok ? "PASS" : "WARN"}`);
-  if (!ok) issues++;
+let checked = 0;
+
+for (const targetDir of targetDirs) {
+  if (!fs.existsSync(targetDir)) continue;
+  const pngs = fs.readdirSync(targetDir).filter((f) => f.toLowerCase().endsWith(".png"));
+  for (const file of pngs) {
+    const full = path.join(targetDir, file);
+    const info = parsePng(full);
+    const ok = !info.hasPureBlack && info.offPaletteCount === 0 && info.width % 2 === 0;
+    console.log(` - ${file}: ${info.width}x${info.height}, opaque=${info.totalOpaquePixels}, pureBlack=${info.hasPureBlack}, offPalette=${info.offPaletteCount} -> ${ok ? "PASS" : "WARN"}`);
+    if (!ok) issues++;
+    checked++;
+  }
 }
-console.log(`[asset-pipeline] Checked ${pngs.length} sprites, issues=${issues}.`);
+console.log(`[asset-pipeline] Checked ${checked} sprites, issues=${issues}.`);
 process.exit(issues > 0 ? 1 : 0);

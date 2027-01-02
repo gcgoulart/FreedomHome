@@ -3,8 +3,14 @@ node_modules/
 app/node_modules/
 app/dist/
 asset-pipeline/node_modules/
+asset-pipeline/iso-pilot/node_modules/
 *.log
+*.tsbuildinfo
 npm-debug.log*
+
+# Intermediate high-res iso-pilot renders (keep locked visual bible style_anchor.png)
+asset-pipeline/iso-pilot/out/*
+!asset-pipeline/iso-pilot/out/style_anchor.png
 
 # Capacitor Android generated build artifacts
 app/android/app/build/

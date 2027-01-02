@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>FreedomHome True 35.26° Isometric Orthographic Capturer (Hub + Atlas)</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background: #3b527d;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from "/node_modules/three/build/three.module.js";
+
+      let VIEW_W = 1024;
+      let VIEW_H = 1024;
+      let METERS_PER_PX = 0.135;
+      let HEIGHT_MAX_M = 40.0;
+      let CAM_DIST = 520;
+
+      const renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        preserveDrawingBuffer: true
+      });
+      renderer.setSize(VIEW_W, VIEW_H, false);
+      renderer.setPixelRatio(1);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      document.body.appendChild(renderer.domElement);
+
+      const sceneColor = new THREE.Scene();
+      sceneColor.background = new THREE.Color(0x3b527d);
+
+      const sceneHeight = new THREE.Scene();
+      sceneHeight.background = new THREE.Color(0x000000);
+
+      const hemi = new THREE.HemisphereLight(0xfff1d6, 0x3b527d, 0.72);
+      sceneColor.add(hemi);
+
+      const sun = new THREE.DirectionalLight(0xffe7bd, 1.55);
+      sun.position.set(-280, 260, -140);
+      sun.castShadow = true;
+      sun.shadow.mapSize.width = 2048;
+      sun.shadow.mapSize.height = 2048;
+      sun.shadow.camera.near = 50;
+      sun.shadow.camera.far = 1400;
+      sun.shadow.camera.left = -520;
+      sun.shadow.camera.right = 520;
+      sun.shadow.camera.top = 520;
+      sun.shadow.camera.bottom = -520;
+      sun.shadow.bias = -0.0005;
+      sceneColor.add(sun);
+
+      const camera = new THREE.OrthographicCamera(-100, 100, 100, -100, 1, 80000);
+
+      const heightMat = new THREE.ShaderMaterial({
+        side: THREE.DoubleSide,
+        uniforms: { uMaxH: { value: HEIGHT_MAX_M } },
+        vertexShader: `
+          varying float vWorldY;
+          void main() {
+            vec4 wp = modelMatrix * vec4(position, 1.0);
+            vWorldY = wp.y;
+            gl_Position = projectionMatrix * viewMatrix * wp;
+          }
+        `,
+        fragmentShader: `
+          uniform float uMaxH;
+          varying float vWorldY;
+          void main() {
+            float h = clamp(vWorldY / uMaxH, 0.0, 1.0);
+            gl_FragColor = vec4(h, h, h, 1.0);
+          }
+        `
+      });
+
+      window.__loadPilotScene = async function (payload) {
+        const {
+          boundsM,
+          demGrid,
+          buildings = [],
+          satelliteUrl,
+          metersPerPx,
+          viewW = 1024,
+          viewH = 1024,
+          heightMaxMeters = 40.0,
+          elevScale = 1.0,
+          camDist = 520,
+          shadowSpanM = 340,
+          sunCenterM = { east: 0, south: 0 },
+          castShadows = true
+        } = payload;
+
+        VIEW_W = viewW;
+        VIEW_H = viewH;
+        METERS_PER_PX = metersPerPx;
+        HEIGHT_MAX_M = heightMaxMeters;
+        CAM_DIST = camDist;
+        heightMat.uniforms.uMaxH.value = HEIGHT_MAX_M;
+
+        renderer.setSize(VIEW_W, VIEW_H, false);
+        renderer.domElement.style.width = `${VIEW_W}px`;
+        renderer.domElement.style.height = `${VIEW_H}px`;
+        renderer.shadowMap.enabled = castShadows;
+
+        const halfW = VIEW_W * METERS_PER_PX * 0.5;
+        const halfH = VIEW_H * METERS_PER_PX * 0.5;
+        camera.left = -halfW;
+        camera.right = halfW;
+        camera.top = halfH;
+        camera.bottom = -halfH;
+        camera.near = 1;
+        camera.far = Math.max(4000, CAM_DIST * 4);
+        camera.updateProjectionMatrix();
+
+        // Reposition sun centered over the target patch for crisp directional golden-hour shadows!
+        const sunScale = Math.max(1, shadowSpanM / 340);
+        sun.position.set(
+          sunCenterM.east - 280 * sunScale,
+          260 * sunScale,
+          sunCenterM.south - 140 * sunScale
+        );
+        sun.target.position.set(sunCenterM.east, 0, sunCenterM.south);
+        sceneColor.add(sun.target);
+        sun.castShadow = castShadows;
+        if (castShadows) {
+          sun.shadow.camera.left = -shadowSpanM;
+          sun.shadow.camera.right = shadowSpanM;
+          sun.shadow.camera.top = shadowSpanM;
+          sun.shadow.camera.bottom = -shadowSpanM;
+          sun.shadow.camera.near = 10;
+          sun.shadow.camera.far = Math.max(1800, shadowSpanM * 5);
+          sun.shadow.camera.updateProjectionMatrix();
+        }
+
+        const texLoader = new THREE.TextureLoader();
+        const satTex = await texLoader.loadAsync(satelliteUrl);
+        satTex.colorSpace = THREE.SRGBColorSpace;
+        satTex.anisotropy = 4;
+
+        // 1. Displaced Real-DEM Terrain Plane with Esri World Imagery
+        const widthM = boundsM.maxEast - boundsM.minEast;
+        const depthM = boundsM.maxSouth - boundsM.minSouth;
+        const geo = new THREE.PlaneGeometry(widthM, depthM, demGrid.cols - 1, demGrid.rows - 1);
+        geo.rotateX(-Math.PI / 2);
+
+        const pos = geo.attributes.position;
+        for (let r = 0; r < demGrid.rows; r++) {
+          for (let c = 0; c < demGrid.cols; c++) {
+            const idx = r * demGrid.cols + c;
+            pos.setY(idx, Math.max(0, demGrid.values[idx]) * elevScale);
+          }
+        }
+        geo.computeVertexNormals();
+
+        const centerEast = (boundsM.minEast + boundsM.maxEast) * 0.5;
+        const centerSouth = (boundsM.minSouth + boundsM.maxSouth) * 0.5;
+
+        const terrainColorMesh = new THREE.Mesh(
+          geo,
+          new THREE.MeshLambertMaterial({ map: satTex })
+        );
+        terrainColorMesh.position.set(centerEast, 0, centerSouth);
+        terrainColorMesh.receiveShadow = castShadows;
+        sceneColor.add(terrainColorMesh);
+
+        const terrainHeightMesh = new THREE.Mesh(geo, heightMat);
+        terrainHeightMesh.position.set(centerEast, 0, centerSouth);
+        sceneHeight.add(terrainHeightMesh);
+
+        // 2. Full 3D Extruded Buildings (OSM) with real vertical walls, terracotta roofs & crisp cast shadows!
+        const wallMats = [
+          new THREE.MeshLambertMaterial({ color: 0xf0e6d8, side: THREE.DoubleSide }),
+          new THREE.MeshLambertMaterial({ color: 0xe6d6c3, side: THREE.DoubleSide }),
+          new THREE.MeshLambertMaterial({ color: 0xe8dfd5, side: THREE.DoubleSide }),
+          new THREE.MeshLambertMaterial({ color: 0xd9c7b4, side: THREE.DoubleSide })
+        ];
+        const roofMatTerracotta = new THREE.MeshLambertMaterial({ color: 0xc86b51, side: THREE.DoubleSide });
+        const roofMatSat = new THREE.MeshLambertMaterial({ map: satTex, side: THREE.DoubleSide });
+
+        for (let i = 0; i < buildings.length; i++) {
+          const b = buildings[i];
+          if (!b.pts || b.pts.length < 3) continue;
+
+          const shape = new THREE.Shape();
+          shape.moveTo(b.pts[0][0], -b.pts[0][1]);
+          for (let k = 1; k < b.pts.length; k++) {
+            shape.lineTo(b.pts[k][0], -b.pts[k][1]);
+          }
+          shape.closePath();
+
+          const bGeo = new THREE.ExtrudeGeometry(shape, {
+            depth: b.heightM,
+            bevelEnabled: false
+          });
+          bGeo.rotateX(-Math.PI / 2);
+
+          const bPos = bGeo.attributes.position;
+          const bUv = bGeo.attributes.uv;
+          for (let v = 0; v < bPos.count; v++) {
+            const vx = bPos.getX(v);
+            const vz = bPos.getZ(v);
+            bUv.setXY(v, (vx - boundsM.minEast) / widthM, 1.0 - (vz - boundsM.minSouth) / depthM);
+          }
+          bUv.needsUpdate = true;
+
+          const baseElev = Math.max(0, b.baseElevM) * elevScale;
+          const chosenRoof = b.isColonial ? roofMatTerracotta : roofMatSat;
+          const colorMesh = new THREE.Mesh(bGeo, [chosenRoof, wallMats[i % wallMats.length]]);
+          colorMesh.position.y = baseElev;
+          colorMesh.castShadow = castShadows;
+          colorMesh.receiveShadow = castShadows;
+          sceneColor.add(colorMesh);
+
+          const heightMesh = new THREE.Mesh(bGeo, heightMat);
+          heightMesh.position.y = baseElev;
+          sceneHeight.add(heightMesh);
+
+          const capGeo = new THREE.ShapeGeometry(shape);
+          capGeo.rotateX(-Math.PI / 2);
+          const capPos = capGeo.attributes.position;
+          const capUv = capGeo.attributes.uv;
+          for (let v = 0; v < capPos.count; v++) {
+            const vx = capPos.getX(v);
+            const vz = capPos.getZ(v);
+            capUv.setXY(v, (vx - boundsM.minEast) / widthM, 1.0 - (vz - boundsM.minSouth) / depthM);
+          }
+          capUv.needsUpdate = true;
+
+          const capColor = new THREE.Mesh(capGeo, chosenRoof);
+          capColor.position.y = baseElev + b.heightM + 0.06;
+          capColor.castShadow = castShadows;
+          capColor.receiveShadow = castShadows;
+          sceneColor.add(capColor);
+
+          const capHeight = new THREE.Mesh(capGeo, heightMat);
+          capHeight.position.y = baseElev + b.heightM + 0.06;
+          sceneHeight.add(capHeight);
+        }
+
+        return true;
+      };
+
+      window.__renderPilotTile = function (tileCamX, tileCamY, pass) {
+        const s2 = Math.SQRT2;
+        const s6 = Math.sqrt(6);
+        const targetEast = 0.5 * (tileCamX * s2 + tileCamY * s6);
+        const targetSouth = 0.5 * (tileCamX * s2 - tileCamY * s6);
+
+        const target = new THREE.Vector3(targetEast, 0, targetSouth);
+        const D = CAM_DIST;
+        camera.position.set(targetEast - D, D, targetSouth + D);
+        camera.up.set(0, 1, 0);
+        camera.lookAt(target);
+        camera.updateProjectionMatrix();
+        camera.updateMatrixWorld();
+
+        renderer.render(pass === "height" ? sceneHeight : sceneColor, camera);
+        return renderer.domElement.toDataURL("image/png");
+      };
+
+      window.__rendererBooted = true;
+    </script>
+  </body>
+</html>

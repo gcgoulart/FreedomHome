@@ -1,0 +1,319 @@
+{
+  "version": 4,
+  "heading": 0,
+  "pitchDeg": 35.2644,
+  "tilePx": 1024,
+  "metersPerPx": 0.34,
+  "heightMaxMeters": 40,
+  "origin": {
+    "lat": -23.8069,
+    "lon": -45.3989,
+    "mPerDegLat": 110574,
+    "mPerDegLon": 101847.8996
+  },
+  "calibrationOffsetPx": {
+    "x": 0,
+    "y": 0
+  },
+  "coverageReport": {
+    "pointA": {
+      "name": "Centro Histórico de São Sebastião ↔ Píer da Balsa",
+      "lat": -23.8124,
+      "lon": -45.4017,
+      "google3dMeshAvailable": false,
+      "sourceUsed": "Plano B v2: Esri World Imagery (z18) + AWS Terrarium DEM (z14) + OSM & proxy 3D buildings + shadows (35.26° true iso)"
+    },
+    "pointB": {
+      "name": "Vila de Ilhabela",
+      "lat": -23.7785,
+      "lon": -45.3581,
+      "google3dMeshAvailable": false,
+      "sourceUsed": "Plano B v2: Esri World Imagery + AWS Terrarium DEM + OSM 3D extruded buildings"
+    }
+  },
+  "tiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "label": "Tile A • Centro Histórico & Rua da Praia",
+      "camCenterM": {
+        "x": -174.08,
+        "y": 0
+      },
+      "worldPixelRect": {
+        "x": -1024,
+        "y": -512,
+        "width": 1024,
+        "height": 1024
+      },
+      "rawFile": "raw_0_0.png",
+      "heightFile": "height_0_0.png",
+      "paintedWebp": "/pilot-tiles/painted_0_0.webp",
+      "paintedHalfWebp": "/pilot-tiles/painted_0_0_z1.webp",
+      "emissiveWebp": "/pilot-tiles/emissive_0_0.webp",
+      "heightPublicPng": "/pilot-tiles/height_0_0.png"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "label": "Tile B • Orla, Píer da Balsa & Canal",
+      "camCenterM": {
+        "x": 174.08,
+        "y": 0
+      },
+      "worldPixelRect": {
+        "x": 0,
+        "y": -512,
+        "width": 1024,
+        "height": 1024
+      },
+      "rawFile": "raw_1_0.png",
+      "heightFile": "height_1_0.png",
+      "paintedWebp": "/pilot-tiles/painted_1_0.webp",
+      "paintedHalfWebp": "/pilot-tiles/painted_1_0_z1.webp",
+      "emissiveWebp": "/pilot-tiles/emissive_1_0.webp",
+      "heightPublicPng": "/pilot-tiles/height_1_0.png"
+    }
+  ],
+  "atlas": {
+    "zoomLevel": "atlas",
+    "widthPx": 1920,
+    "heightPx": 1080,
+    "metersPerPx": 19,
+    "camCenterM": {
+      "x": 5200,
+      "y": 300
+    },
+    "worldPixelRect": {
+      "x": -38352.94,
+      "y": -31058.82,
+      "width": 107294.12,
+      "height": 60352.94
+    },
+    "atlasWebp": "/pilot-tiles/atlas_region0.webp"
+  },
+  "hubTiles": [
+    {
+      "x": 0,
+      "y": 0,
+      "zoomLevel": "hub",
+      "metersPerPx": 0.135,
+      "label": "Hub Macro A • Centro Histórico (Casarões Coloniais)",
+      "camCenterM": {
+        "x": -265.12,
+        "y": 8
+      },
+      "worldPixelRect": {
+        "x": -983.059,
+        "y": -226.824,
+        "width": 406.588,
+        "height": 406.588
+      },
+      "rawFile": "hub_raw_0_0.png",
+      "heightFile": "hub_height_0_0.png",
+      "paintedWebp": "/pilot-tiles/hub_painted_0_0.webp",
+      "paintedHalfWebp": "/pilot-tiles/hub_painted_0_0_z1.webp",
+      "emissiveWebp": "/pilot-tiles/hub_emissive_0_0.webp",
+      "heightPublicPng": "/pilot-tiles/hub_height_0_0.png"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "zoomLevel": "hub",
+      "metersPerPx": 0.135,
+      "label": "Hub Macro B • Av. Dr. Altino Arantes, Calçadão & Acesso ao Píer",
+      "camCenterM": {
+        "x": -126.88,
+        "y": 8
+      },
+      "worldPixelRect": {
+        "x": -576.471,
+        "y": -226.824,
+        "width": 406.588,
+        "height": 406.588
+      },
+      "rawFile": "hub_raw_1_0.png",
+      "heightFile": "hub_height_1_0.png",
+      "paintedWebp": "/pilot-tiles/hub_painted_1_0.webp",
+      "paintedHalfWebp": "/pilot-tiles/hub_painted_1_0_z1.webp",
+      "emissiveWebp": "/pilot-tiles/hub_emissive_1_0.webp",
+      "heightPublicPng": "/pilot-tiles/hub_height_1_0.png"
+    }
+  ],
+  "hubs": [
+    {
+      "id": "centro-ss",
+      "name": "Centro Histórico • São Sebastião",
+      "zoomLevel": "hub",
+      "metersPerPx": 0.135,
+      "centerLatLon": {
+        "lat": -23.805558,
+        "lon": -45.400165
+      },
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "zoomLevel": "hub",
+          "metersPerPx": 0.135,
+          "label": "Hub Macro A • Centro Histórico (Casarões Coloniais)",
+          "camCenterM": {
+            "x": -265.12,
+            "y": 8
+          },
+          "worldPixelRect": {
+            "x": -983.059,
+            "y": -226.824,
+            "width": 406.588,
+            "height": 406.588
+          },
+          "rawFile": "hub_raw_0_0.png",
+          "heightFile": "hub_height_0_0.png",
+          "paintedWebp": "/pilot-tiles/hub_painted_0_0.webp",
+          "paintedHalfWebp": "/pilot-tiles/hub_painted_0_0_z1.webp",
+          "emissiveWebp": "/pilot-tiles/hub_emissive_0_0.webp",
+          "heightPublicPng": "/pilot-tiles/hub_height_0_0.png"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "zoomLevel": "hub",
+          "metersPerPx": 0.135,
+          "label": "Hub Macro B • Av. Dr. Altino Arantes, Calçadão & Acesso ao Píer",
+          "camCenterM": {
+            "x": -126.88,
+            "y": 8
+          },
+          "worldPixelRect": {
+            "x": -576.471,
+            "y": -226.824,
+            "width": 406.588,
+            "height": 406.588
+          },
+          "rawFile": "hub_raw_1_0.png",
+          "heightFile": "hub_height_1_0.png",
+          "paintedWebp": "/pilot-tiles/hub_painted_1_0.webp",
+          "paintedHalfWebp": "/pilot-tiles/hub_painted_1_0_z1.webp",
+          "emissiveWebp": "/pilot-tiles/hub_emissive_1_0.webp",
+          "heightPublicPng": "/pilot-tiles/hub_height_1_0.png"
+        }
+      ]
+    },
+    {
+      "id": "vila-ib",
+      "name": "Polo 2 • Vila de Ilhabela",
+      "zoomLevel": "hub",
+      "metersPerPx": 0.135,
+      "centerLatLon": {
+        "lat": -23.77875,
+        "lon": -45.35855
+      },
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "zoomLevel": "hub",
+          "metersPerPx": 0.135,
+          "label": "Vila de Ilhabela A • Píer da Vila & Calçadão da Orla",
+          "camCenterM": {
+            "x": 635.798,
+            "y": 2948.459
+          },
+          "worldPixelRect": {
+            "x": 1666.7,
+            "y": -8875.233,
+            "width": 406.588,
+            "height": 406.588
+          },
+          "rawFile": "vila-ib_raw_0_0.png",
+          "heightFile": "vila-ib_height_0_0.png",
+          "paintedWebp": "/pilot-tiles/vila-ib_painted_0_0.webp",
+          "paintedHalfWebp": "/pilot-tiles/vila-ib_painted_0_0_z1.webp",
+          "emissiveWebp": "/pilot-tiles/vila-ib_emissive_0_0.webp",
+          "heightPublicPng": "/pilot-tiles/vila-ib_height_0_0.png"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "zoomLevel": "hub",
+          "metersPerPx": 0.135,
+          "label": "Vila de Ilhabela B • Praça da Matriz & Casarões Coloniais",
+          "camCenterM": {
+            "x": 774.038,
+            "y": 2948.459
+          },
+          "worldPixelRect": {
+            "x": 2073.288,
+            "y": -8875.233,
+            "width": 406.588,
+            "height": 406.588
+          },
+          "rawFile": "vila-ib_raw_1_0.png",
+          "heightFile": "vila-ib_height_1_0.png",
+          "paintedWebp": "/pilot-tiles/vila-ib_painted_1_0.webp",
+          "paintedHalfWebp": "/pilot-tiles/vila-ib_painted_1_0_z1.webp",
+          "emissiveWebp": "/pilot-tiles/vila-ib_emissive_1_0.webp",
+          "heightPublicPng": "/pilot-tiles/vila-ib_height_1_0.png"
+        }
+      ]
+    },
+    {
+      "id": "castelhanos",
+      "name": "Polo 4 • Baía de Castelhanos",
+      "zoomLevel": "hub",
+      "metersPerPx": 0.135,
+      "centerLatLon": {
+        "lat": -23.85925,
+        "lon": -45.28845
+      },
+      "tiles": [
+        {
+          "x": 0,
+          "y": 0,
+          "zoomLevel": "hub",
+          "metersPerPx": 0.135,
+          "label": "Castelhanos A • Chegada Off-Road & Casinhas Caiçaras",
+          "camCenterM": {
+            "x": 11978.317,
+            "y": 2229.261
+          },
+          "worldPixelRect": {
+            "x": 35027.051,
+            "y": -6759.944,
+            "width": 406.588,
+            "height": 406.588
+          },
+          "rawFile": "castelhanos_raw_0_0.png",
+          "heightFile": "castelhanos_height_0_0.png",
+          "paintedWebp": "/pilot-tiles/castelhanos_painted_0_0.webp",
+          "paintedHalfWebp": "/pilot-tiles/castelhanos_painted_0_0_z1.webp",
+          "emissiveWebp": "/pilot-tiles/castelhanos_emissive_0_0.webp",
+          "heightPublicPng": "/pilot-tiles/castelhanos_height_0_0.png"
+        },
+        {
+          "x": 1,
+          "y": 0,
+          "zoomLevel": "hub",
+          "metersPerPx": 0.135,
+          "label": "Castelhanos B • Praia Preservada, Barcos & Baía",
+          "camCenterM": {
+            "x": 12116.557,
+            "y": 2229.261
+          },
+          "worldPixelRect": {
+            "x": 35433.64,
+            "y": -6759.944,
+            "width": 406.588,
+            "height": 406.588
+          },
+          "rawFile": "castelhanos_raw_1_0.png",
+          "heightFile": "castelhanos_height_1_0.png",
+          "paintedWebp": "/pilot-tiles/castelhanos_painted_1_0.webp",
+          "paintedHalfWebp": "/pilot-tiles/castelhanos_painted_1_0_z1.webp",
+          "emissiveWebp": "/pilot-tiles/castelhanos_emissive_1_0.webp",
+          "heightPublicPng": "/pilot-tiles/castelhanos_height_1_0.png"
+        }
+      ]
+    }
+  ]
+}

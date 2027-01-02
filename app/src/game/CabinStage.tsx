@@ -35,6 +35,9 @@ export interface PlacedItemState {
 
 interface CabinStageProps {
   atmosphere: AtmosphereMode;
+  isRaining?: boolean;
+  stoveHeating?: boolean;
+  comfortActive?: boolean;
   boxRemaining: ItemId[];
   boxDismissed: boolean;
   holdingItem: ItemId | null;
@@ -359,10 +362,10 @@ export function CabinStage(props: CabinStageProps) {
       const boxShadow = new Sprite(tex("/sprites/shadow_box.png"));
       boxShadow.anchor.set(0.5, 0.5);
       boxShadow.blendMode = "multiply";
-      boxShadow.alpha = 0.42;
+      boxShadow.alpha = 0.68;
       const boxPx = isoToCabinPx(BOX_ISO_POS.u, BOX_ISO_POS.v, BOX_ISO_POS.z);
       boxShadow.x = boxPx.x;
-      boxShadow.y = boxPx.y + 4;
+      boxShadow.y = boxPx.y + 1;
       shadowLayer.addChild(boxShadow);
 
       // --- 4. Valid Placement Slot Highlights (visible when holding an item) ---
@@ -830,18 +833,19 @@ export function CabinStage(props: CabinStageProps) {
           }
         }
 
-        // Clean BLUE gas flame under Moka pot + rising coffee steam when placed on stove!
+        // Clean BLUE gas flame under Moka pot / active stove + rising pixel-art steam!
         stoveFlameLayer.clear();
         steamLayer.clear();
         const mokaPlaced = p.placedItems.find((it) => it.id === "moka");
-        if (mokaPlaced && mokaPlaced.slotId.startsWith("stove")) {
-          const slot = PLACEMENT_SLOTS.find((s) => s.id === mokaPlaced.slotId);
+        const mokaOnStove = mokaPlaced && mokaPlaced.slotId.startsWith("stove");
+        const showBurner = Boolean(mokaOnStove || p.stoveHeating);
+        if (showBurner) {
+          const slot = PLACEMENT_SLOTS.find((s) => s.id === (mokaOnStove ? mokaPlaced!.slotId : "stove-left"));
           if (slot) {
             const pt = isoToCabinPx(slot.u, slot.v, slot.z);
             stoveFlameLayer.zIndex = slot.u + slot.v + slot.z * 0.2 + 4;
 
-            // Crisp clean blue gas burner flame petals right under the Moka base
-            const flicker = Math.sin(elapsed * 18) > 0 ? 1 : 0;
+            const flicker = Math.sin(elapsed * (p.stoveHeating ? 24 : 18)) > 0 ? 1 : 0;
             const flameOffsets = [
               [-5, 0],
               [-3, 1],
@@ -852,35 +856,61 @@ export function CabinStage(props: CabinStageProps) {
             ];
             flameOffsets.forEach(([ox, oy], idx) => {
               const fy = pt.y + oy - ((idx + flicker) % 2);
+              stoveFlameLayer.rect(pt.x + ox, fy + 1, 1, 1).fill(0x5876a3);
               stoveFlameLayer.rect(pt.x + ox, fy, 1, 1).fill(0x82a2c9);
               stoveFlameLayer.rect(pt.x + ox, fy - 1, 1, 1).fill(idx % 2 === 0 ? 0xe6eef7 : 0xb4cbe0);
+              if (p.stoveHeating && idx >= 1 && idx <= 4) {
+                stoveFlameLayer.rect(pt.x + ox, fy - 2, 1, 1).fill(0xe6eef7);
+              }
             });
 
-            // Subtle soft blue `add` glow right at the gas burner (zero yellow dot cloud!)
             stoveBlueHalo.visible = true;
             stoveBlueHalo.x = pt.x;
             stoveBlueHalo.y = pt.y + 1;
-            stoveBlueHalo.alpha = 0.22 + Math.sin(elapsed * 14) * 0.04;
+            stoveBlueHalo.alpha = (p.stoveHeating ? 0.44 : 0.22) + Math.sin(elapsed * 14) * 0.04;
 
-            // Clean pixel-art rising coffee steam from the Moka pot
-            for (let i = 0; i < 4; i++) {
-              const phase = (elapsed * 0.85 + i * 0.25) % 1;
-              const sy = Math.round(pt.y - 22 - phase * 11);
-              const sx = Math.round(pt.x - 1 + Math.sin(phase * 5.5 + i) * 1.8);
-              const size = phase < 0.6 ? 2 : 1;
-              const col = phase < 0.45 ? 0xfff9ee : 0xd1c8c4;
+            const steamCount = p.stoveHeating ? 7 : 4;
+            for (let i = 0; i < steamCount; i++) {
+              const phase = (elapsed * (p.stoveHeating ? 1.05 : 0.85) + i / steamCount) % 1;
+              const sy = Math.round(pt.y - (mokaOnStove ? 23 : 11) - phase * (p.stoveHeating ? 18 : 11));
+              const sx = Math.round(pt.x - 1 + Math.sin(phase * 5.2 + i) * 2.6);
+              const size = phase < 0.7 ? 2 : 1;
+              const alpha = (p.stoveHeating ? 0.92 : 0.72) * (1 - phase * 0.55);
+              if (p.stoveHeating) {
+                steamLayer
+                  .rect(sx + 1, sy + 1, size, size)
+                  .fill({ color: 0x82a2c9, alpha: alpha * 0.35 });
+              }
+              const col = phase < 0.5 ? 0xfff9ee : 0xd1c8c4;
               steamLayer
                 .rect(sx, sy, size, size)
-                .fill({ color: col, alpha: 0.72 * (1 - phase * 0.65) });
+                .fill({ color: col, alpha });
             }
           }
         } else {
           stoveBlueHalo.visible = false;
         }
 
-        // Animated diagonal pixel raindrops on panoramic window in Storm Day mode
+        // Gentle cozy rising steam over ceramic mug when freshly brewed ("Conforto +")
+        if (p.comfortActive) {
+          const mugPlaced = p.placedItems.find((it) => it.id === "mug");
+          const mugSlot = mugPlaced ? PLACEMENT_SLOTS.find((s) => s.id === mugPlaced.slotId) : null;
+          if (mugSlot) {
+            const mpt = isoToCabinPx(mugSlot.u, mugSlot.v, mugSlot.z);
+            for (let i = 0; i < 3; i++) {
+              const phase = (elapsed * 0.75 + i * 0.33) % 1;
+              const sy = Math.round(mpt.y - 14 - phase * 9);
+              const sx = Math.round(mpt.x + Math.sin(phase * 5 + i) * 1.4);
+              steamLayer
+                .rect(sx, sy, 1, 1)
+                .fill({ color: 0xfff5c7, alpha: 0.78 * (1 - phase * 0.7) });
+            }
+          }
+        }
+
+        // Animated diagonal pixel raindrops on panoramic window in Storm Day OR live coastal rain!
         rainLayer.clear();
-        if (p.atmosphere === "storm") {
+        if (p.atmosphere === "storm" || p.isRaining) {
           for (const drop of rainDrops) {
             drop.y += drop.speed * dt;
             drop.x -= drop.speed * 0.16 * dt;

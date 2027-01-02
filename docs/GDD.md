@@ -32,8 +32,15 @@ Em vez de gastar dinheiro real para se divertir, o jogador investe para si mesmo
 
 ## 2. Direção de arte rigorosa em alta definição (Hi-Bit Pixel Art)
 
+**Bíblia visual única do projeto (`style_anchor.png`):**
+- O arquivo `asset-pipeline/iso-pilot/out/style_anchor.png` fica oficialmente travado como a **referência visual única e obrigatória** de todo o FreedomHome — governando **100% das superfícies artísticas do jogo**:
+  1. **Mapa Macro de Polos (`zoom_level: "hub"`, `12–15 cm/px`):** casarões coloniais, telhas individuais terracota, caixas d'água, sacadas, calçadão português, postes antigos, pistas limpas sem carros estáticos e sombras de fim de tarde.
+  2. **Atlas Regional (`zoom_level: "atlas"`):** visão panorâmica ilustrada de relevo, serras, Mata Atlântica, praias e vilas na mesma paleta quente e traço artesanal, com transição suave (*crossfade*) para os polos macro no Zoom Semântico e mar animado em código.
+  3. **Reforma futura da Cabine e bake da Fiat Ducato `.glb`:** materiais de madeira freijó, lataria creme/terracota, mobiliário e sprites de 8 direções alinhados à mesma densidade hi-bit e temperatura cromática.
+  4. **Itens desembaláveis e selos/ímãs do passaporte:** alta definição tátil com contornos seletivos (*sel-out*), zero preto puro (`#000000`) e iluminação coerente.
+
 **Requisito crítico de qualidade gráfica:** o visual segue o padrão **hi-bit pixel art** de **Unpacking** (alta densidade de detalhe, limpo, acolhedor e sofisticado) combinado à leitura geográfica isométrica de **TinyRJ**.
-**Expressamente proibido:** pixel art de baixa resolução, blocada, amadora ou estilo 16x16 retrô pobre.
+**Expressamente proibido:** pixel art de baixa resolução, blocada, amadora, estilo 16x16 retrô pobre, aparência de satélite retocado/borrado ou filtros de quantização sobre 3D bruto.
 
 ### Regras técnicas obrigatórias de arte e renderização
 1. **Alta densidade de pixels (Hi-Bit):**

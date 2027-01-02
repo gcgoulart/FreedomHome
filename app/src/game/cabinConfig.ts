@@ -116,7 +116,11 @@ export const PLACEMENT_SLOTS: PlacementSlot[] = [
 
 export const BOX_ISO_POS = { u: 37, v: 23, z: 0 };
 
-// 10 Stamps Preview for São Sebastião ↔ Ilhabela (Estado Zero)
+import passportRaw from "../data/passport-region0.json";
+import type { PassportRegionData } from "../types/game";
+
+const passportData = passportRaw as PassportRegionData;
+
 export interface StampPreview {
   id: string;
   name: string;
@@ -126,15 +130,11 @@ export interface StampPreview {
   note: string;
 }
 
-export const INITIAL_REGION_STAMPS: StampPreview[] = [
-  { id: "centro-ss", name: "Centro Histórico", city: "São Sebastião", collected: true, accent: "#CE7056", note: "Casarões coloniais e café na praça" },
-  { id: "balsa", name: "Travessia da Balsa", city: "Canal", collected: true, accent: "#5876A3", note: "Brisa do canal rumo à ilha" },
-  { id: "vila-ib", name: "Vila de Ilhabela", city: "Ilhabela", collected: false, accent: "#EB9438", note: "Píer, lojinhas e pôr do sol" },
-  { id: "baepi", name: "Mirante do Baepi", city: "Ilhabela", collected: false, accent: "#5F8E5B", note: "Vista panorâmica do canal inteiro" },
-  { id: "maresias", name: "Praia de Maresias", city: "São Sebastião", collected: false, accent: "#82A2C9", note: "Orla longa e boa estrutura de apoio" },
-  { id: "juquehy", name: "Praia de Juquehy", city: "São Sebastião", collected: false, accent: "#F9BE59", note: "Fim de tarde calmo perto da areia" },
-  { id: "curral", name: "Praia do Curral", city: "Ilhabela", collected: false, accent: "#E59573", note: "Entardecer dourado voltado para o continente" },
-  { id: "toca", name: "Cachoeira da Toca", city: "Ilhabela", collected: false, accent: "#85B06B", note: "Mata Atlântica e engenho tradicional" },
-  { id: "castelhanos", name: "Baía de Castelhanos", city: "Ilhabela", collected: false, accent: "#426B4D", note: "Estrada de terra (requer suspensão)" },
-  { id: "ponta-canas", name: "Farol Ponta das Canas", city: "Ilhabela", collected: false, accent: "#AE5241", note: "Norte da ilha com mar aberto" }
-];
+export const INITIAL_REGION_STAMPS: StampPreview[] = passportData.stamps.map((s) => ({
+  id: s.id,
+  name: s.name,
+  city: s.city,
+  collected: s.collectedByDefault,
+  accent: s.accent,
+  note: s.note
+}));

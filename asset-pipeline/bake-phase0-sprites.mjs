@@ -1451,13 +1451,12 @@ function bakeItemPassport() {
 }
 
 // ============================================================================
-// 5. BAKE CLEAN CONTACT SHADOWS (Soft multiply silhouettes, zero noisy dots!)
+// 5. BAKE CLEAN CONTACT SHADOWS (Crisp isometric footprint for box + soft ovals for items)
 // ============================================================================
 function bakeShadows() {
   const specs = [
     ["shadow_small.png", 18, 10, 7.2, 3.6],
-    ["shadow_medium.png", 22, 12, 9.2, 4.6],
-    ["shadow_box.png", 40, 20, 17.5, 8.8]
+    ["shadow_medium.png", 22, 12, 9.2, 4.6]
   ];
   for (const [name, w, h, rx, ry] of specs) {
     const cv = new PixelCanvas(w, h);
@@ -1467,6 +1466,26 @@ function bakeShadows() {
     });
     cv.savePng(name);
   }
+
+  // Crisp 2:1 isometric footprint shadow directly matching cardboard box base (eliminates floating feel!)
+  const boxSh = new PixelCanvas(44, 24);
+  const cx = 22;
+  const cy = 12;
+  const outer = [
+    [cx, cy - 10],
+    [cx + 19, cy],
+    [cx, cy + 10],
+    [cx - 19, cy]
+  ];
+  const inner = [
+    [cx, cy - 8],
+    [cx + 16, cy],
+    [cx, cy + 8],
+    [cx - 16, cy]
+  ];
+  boxSh.fillPoly(outer, C.cream0);
+  boxSh.fillPoly(inner, C.selPlum);
+  boxSh.savePng("shadow_box.png");
 }
 
 // Execute Phase 0.5 sprite bake
