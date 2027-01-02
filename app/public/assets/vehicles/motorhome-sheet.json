@@ -1,0 +1,19 @@
+{
+  "id": "ducato-campervan-v1",
+  "image": "/assets/vehicles/motorhome-sheet.png",
+  "frameWidth": 40,
+  "frameHeight": 32,
+  "anchorX": 0.5,
+  "anchorY": 0.74,
+  "directions": [
+    "E",
+    "SE",
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE"
+  ],
+  "note": "Modular 8-direction vehicle sheet contract — drop-in replaceable by future Fiat Ducato .glb isometric bake."
+}
